@@ -126,7 +126,7 @@ api_key = st.sidebar.text_input(
 
 model_choice = st.sidebar.selectbox(
     "Model",
-    ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "gemma2-9b-it", "mixtral-8x7b-32768"],
+    ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
     index=0,
 )
 
@@ -293,7 +293,7 @@ if uploaded_file is not None:
                             {"role": "assistant", "content": answer}
                         )
                     except Exception as e:
-                        error_msg = f"❌ Error: {e}"
+                        error_msg = f" Error: {e}"
                         st.error(error_msg)
                         st.session_state.chat_history.append(
                             {"role": "assistant", "content": error_msg}
